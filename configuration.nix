@@ -39,10 +39,20 @@
   # One firewall backend everywhere: extraInputRules and the capability firewall
   # rules are nftables syntax and are ignored under iptables.
   networking.nftables.enable = true;
-  # Reloads converge to the declared ruleset; dependent services then re-apply theirs.
+  # On every start/reload (e.g. nixos-rebuild switch) nftables:
+  #   1. flushes the whole ruleset and loads only what this config declares,
+  #      in one atomic step, so the host always returns to the declared state;
+  #   2. then restarts the services below that add their own rules at runtime,
+  #      so they put those rules back (Docker keeps containers running via
+  #      liveRestore; Tailscale and the VPN reconnect for a few seconds).
   networking.nftables.flushRuleset = true;
-  # Only units this host actually runs; "-" so a failed re-apply can never fail
-  # the nftables unit (its ExecStop would flush the ruleset).
+  # - The list only names services this host actually enables, so hosts
+  #   without them get no extra step.
+  # - try-restart only restarts services that are already running (no-op at boot).
+  # - --no-block: the rebuild does not wait for those restarts.
+  # - The leading "-" makes systemd ignore a failed restart. Without it, a
+  #   failure would fail the nftables unit, and stopping that unit flushes
+  #   every rule.
   systemd.services.nftables.serviceConfig = let
     units = lib.optional config.virtualisation.docker.enable "docker.service"
       ++ lib.optional config.services.tailscale.enable "tailscaled.service"
