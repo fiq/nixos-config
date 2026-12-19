@@ -48,10 +48,11 @@ in
   ];
 
   # Firefox chooses its audio backend (cubeb) by probing at startup. On Linux,
-  # services.pipewire.jack.enable puts pipewire's libjack on the global
-  # LD_LIBRARY_PATH and cubeb picks JACK: Firefox then registers as a JACK DSP
-  # client, emits no audible sound, and never appears in pavucontrol. Pin it to
-  # PulseAudio. Status "default" leaves it overridable in about:config.
+  # if pipewire's libjack is reachable (the old global
+  # services.pipewire.jack.enable, or launching via `pw-jack`) cubeb picks JACK:
+  # Firefox then registers as a JACK DSP client, emits no audible sound, and
+  # never appears in pavucontrol. Pin it to PulseAudio so it stays on Pulse
+  # either way. Status "default" leaves it overridable in about:config.
   #
   # Darwin has no JACK and uses the audiounit backend, so the pin must not
   # apply there -- forcing "pulse" on macOS would break audio outright.

@@ -140,14 +140,16 @@ in {
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
-      jack.enable = true;
+      # jack.enable is deprecated (global LD_LIBRARY_PATH). JACK apps get
+      # PipeWire's libjack per app instead: x-musician wraps its apps, and
+      # `pw-jack <app>` covers anything else.
       alsa.support32Bit = true;
     };
     users.extraGroups.audio.members = [ "raf" ];
     users.extraGroups.realtime.members = [ "raf" ];
     users.extraGroups.jackaudio.members = [ "raf" ];
 
-    environment.systemPackages = [ audioCtl ];
+    environment.systemPackages = [ audioCtl config.services.pipewire.package.jack ];
 
     services.pipewire.wireplumber.extraConfig = {
       # Why each setting is here:
