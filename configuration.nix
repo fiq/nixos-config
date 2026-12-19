@@ -41,9 +41,13 @@
   networking.nftables.enable = true;
   # Reloads converge to the declared ruleset; dependent services then re-apply theirs.
   networking.nftables.flushRuleset = true;
+  # Only units this host actually runs; "-" so a failed re-apply can never fail
+  # the nftables unit (its ExecStop would flush the ruleset).
   systemd.services.nftables.serviceConfig = let
-    reapply = "${pkgs.systemd}/bin/systemctl try-restart --no-block docker.service tailscaled.service";
-  in {
+    units = lib.optional config.virtualisation.docker.enable "docker.service"
+      ++ lib.optional config.services.tailscale.enable "tailscaled.service";
+    reapply = "-${pkgs.systemd}/bin/systemctl try-restart --no-block ${lib.concatStringsSep " " units}";
+  in lib.mkIf (units != [ ]) {
     ExecStartPost = lib.mkAfter [ reapply ];
     ExecReload = lib.mkAfter [ reapply ];
   };
