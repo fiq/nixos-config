@@ -213,6 +213,7 @@
     mumble
     nvidia-container-toolkit
     nvidia-docker
+    unsloth-desktop
 #    sidequest
     wine
   ];
