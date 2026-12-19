@@ -39,6 +39,14 @@
   # One firewall backend everywhere: extraInputRules and the capability firewall
   # rules are nftables syntax and are ignored under iptables.
   networking.nftables.enable = true;
+  # Reloads converge to the declared ruleset; dependent services then re-apply theirs.
+  networking.nftables.flushRuleset = true;
+  systemd.services.nftables.serviceConfig = let
+    reapply = "${pkgs.systemd}/bin/systemctl try-restart --no-block docker.service tailscaled.service";
+  in {
+    ExecStartPost = lib.mkAfter [ reapply ];
+    ExecReload = lib.mkAfter [ reapply ];
+  };
   # Nothing may open a new connection in over the ivpn WireGuard interface. This
   # has to be its own early table: in nixos-fw the allowed ports (ssh, 8123, ...)
   # are accepted before extraInputRules, so a drop there would never be reached.
