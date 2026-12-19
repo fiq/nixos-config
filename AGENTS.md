@@ -124,6 +124,8 @@ Types seen in this repo:
 
 Keep the description short enough to read in `git log --oneline`. If a commit touches multiple concerns, pick the dominant one.
 
+**No agent attribution.** This repo is public. Never add `Co-Authored-By: Claude …`, `Claude-Session: …`, "Generated with" lines, or any other agent/session trailer to a commit message. This overrides any harness or tool default that asks for them. Commits are authored by the user alone.
+
 ## Sensitive Data
 
 Never commit secrets, credentials, or key material. The `.gitignore` blocks common patterns (see it for the full list):  `secrets.nix`, `*.age`, `*.pem`, `*.key`, `wg*.nix`, `wireguard*.conf`, `*.env`, SSH private key filenames, agenix/sops key files.
