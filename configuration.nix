@@ -45,7 +45,8 @@
   # the nftables unit (its ExecStop would flush the ruleset).
   systemd.services.nftables.serviceConfig = let
     units = lib.optional config.virtualisation.docker.enable "docker.service"
-      ++ lib.optional config.services.tailscale.enable "tailscaled.service";
+      ++ lib.optional config.services.tailscale.enable "tailscaled.service"
+      ++ lib.optional config.services.ivpn.enable "ivpn-service.service";
     reapply = "-${pkgs.systemd}/bin/systemctl try-restart --no-block ${lib.concatStringsSep " " units}";
   in lib.mkIf (units != [ ]) {
     ExecStartPost = lib.mkAfter [ reapply ];
