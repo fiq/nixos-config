@@ -131,6 +131,10 @@ in
     ++ lib.optionals (isAsahi || isDarwin) [
     # asahi does not have my genai config enabled 
     pkgs.codex
+  ]
+    # icebox: save/restore agent sessions in tmux (Linux only, reads /proc)
+    ++ lib.optionals (!isDarwin) [
+    inputs.agent-session-icebox.packages.${pkgs.stdenv.hostPlatform.system}.default
   ]; 
 
 #  ++ lib.optionals (!isAarch64Linux) [ pkgs.slack ];

@@ -10,6 +10,8 @@
     fjordlauncher.inputs.nixpkgs.follows = "nixpkgs";
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
+    agent-session-icebox.url = "github:fiq/agent-session-icebox";
+    agent-session-icebox.inputs.nixpkgs.follows = "nixpkgs";
   }; 
   outputs = {nixpkgs, home-manager, musnix, ...} @ inputs: let
      system = "x86_64-linux";
