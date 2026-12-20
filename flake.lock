@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797673364,
-        "narHash": "sha256-PFoNFJkwDm3zTo5GbCptNC2N8AveC4zY2hvv+4moFNY=",
+        "lastModified": 1797753237,
+        "narHash": "sha256-J3c4d5HKBxV3k6UseIB5mOOiMyz1+9BV1rozJJbBUlU=",
         "owner": "fiq",
         "repo": "agent-session-icebox",
-        "rev": "1cf546d1bc041e1ba88d3fc777080fc2b9054b33",
+        "rev": "cc193d39cc4ade353652f463e818b92d8b1352dc",
         "type": "github"
       },
       "original": {
