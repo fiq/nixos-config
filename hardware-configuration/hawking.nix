@@ -68,15 +68,19 @@
     fsType = "ext4";
   };
 
-  # tailscale - TODO: move into capability
-  services.tailscale.enable = true;
+  services.x-private-networking = {
+    enable = true;
+    ivpn.enable = true;
+    tailscale = {
+      enable = true;
+      allowedTCPPorts = [ 4444 23469 ];
+    };
+  };
   networking.firewall = {
     enable = true;
-    interfaces."${config.services.tailscale.interfaceName}".allowedTCPPorts = [ 4444 23469 ];
     # Allow ports: ssh 
     # To audit: 8090, 8400
     interfaces."enp7s0".allowedTCPPorts = [ 22 9999 8765 8080 3000 5173 8765 8010 1236 9007 ];
-    allowedUDPPorts = [ config.services.tailscale.port ];
   };
  
 #  fileSystems."/home" = {

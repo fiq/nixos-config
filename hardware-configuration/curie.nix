@@ -30,6 +30,10 @@
   # resolved's own mDNS responder fights avahi on wlan0 -- endless
   # curie -> curie-2 -> curie-3 renaming. Avahi stays sole responder.
   services.resolved.settings.Resolve.MulticastDNS = false;
+  services.x-private-networking = {
+    enable = true;
+    ivpn.enable = true;
+  };
 
   boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
   boot.loader.efi.efiSysMountPoint = lib.mkForce "/boot";

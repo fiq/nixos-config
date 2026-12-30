@@ -98,6 +98,10 @@
     lanSubnets = [ "192.168.50.0/24" ];
   };
   services.x-kerberos.enable = true;
+  services.x-private-networking = {
+    enable = true;
+    ivpn.enable = true;
+  };
 
   networking.firewall.allowedTCPPorts = [ 22 9999 8765 8080 3000 5173 ];
 }

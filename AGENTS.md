@@ -70,6 +70,7 @@ To add a config with another role, add one line in `home-manager/default.nix`:
 - A host file **imports** the module file, then **sets** `services.x-<name>.enable = true/false`.
 - No capability reads a host role; every enable is set explicitly in the host file.
 - `x-genai` has sub-options: `cuda.enable` and `ollama.enable`.
+- `x-private-networking` (VPNs only) is imported by `configuration.nix`; each host sets `enable` plus `ivpn.enable` (+ `ivpn.guardInbound`, default on), `mullvad.enable`, `tailscale.enable` / `tailscale.allowedTCPPorts`. The shared networking base (nftables, firewall, NetworkManager, resolved) stays in `configuration.nix`; host dev ports stay in host files.
 - Preserve the `services.x-*` naming convention.
 - `home-manager/capabilities/` exists but is currently empty.
 
@@ -94,7 +95,7 @@ State the chosen scope briefly when making a change.
 ## Editing Rules
 
 - Avoid unnecessary churn in `configuration.nix`; it is shared by all hosts.
-- Do not casually modify bootloader, filesystem, disk layout, or firewall defaults without calling out the blast radius. Note: `networking.firewall.enable = false` is the current shared default — this is intentional, do not silently change it.
+- Do not casually modify bootloader, filesystem, disk layout, or firewall defaults without calling out the blast radius. Note: `networking.firewall.enable = true` (nftables backend) is the current shared default — do not silently change it.
 - Treat hardware-specific settings as host-local unless reuse is clear.
 - Keep host files declarative: imports + enable flags + host-specific settings only.
 - Do not remove existing comments or FIXME notes unless the change directly resolves them.

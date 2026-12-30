@@ -28,14 +28,10 @@
   hardware.enableRedistributableFirmware = true;
   boot.supportedFilesystems = [ "ntfs" ];
 
-  # Mulvad
-  services.mullvad-vpn = {
-    enable = false;
-    package = pkgs.mullvad-vpn;
-  };
+  # VPNs (ivpn, mullvad, tailscale) live in capabilities/x-private-networking.nix;
+  # each host enables the ones it wants.
+  imports = [ ./hardware-configuration/capabilities/x-private-networking.nix ];
 
-  # ivpn
-  services.ivpn.enable = true;
   # One firewall backend everywhere: extraInputRules and the capability firewall
   # rules are nftables syntax and are ignored under iptables.
   networking.nftables.enable = true;
@@ -61,18 +57,6 @@
   in lib.mkIf (units != [ ]) {
     ExecStartPost = lib.mkAfter [ reapply ];
     ExecReload = lib.mkAfter [ reapply ];
-  };
-  # Nothing may open a new connection in over the ivpn WireGuard interface. This
-  # has to be its own early table: in nixos-fw the allowed ports (ssh, 8123, ...)
-  # are accepted before extraInputRules, so a drop there would never be reached.
-  networking.nftables.tables.vpn-guard = {
-    family = "inet";
-    content = ''
-      chain input {
-        type filter hook input priority filter - 5; policy accept;
-        iifname "wgivpn" ct state { new, untracked } drop
-      }
-    '';
   };
   networking.firewall.filterForward = false;
 
