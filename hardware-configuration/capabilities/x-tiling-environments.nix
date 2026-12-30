@@ -22,6 +22,9 @@ in {
     programs.sway.enable = true;
     # Niri
     programs.niri.enable = true;
+    # The gnome portal hands file dialogs to Nautilus, which segfaults when the
+    # parent window is X11, so no dialog appears. Use the gtk one.
+    xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
 
 
     # style.css and wezterm both name these; without them GTK fell back to Hack
